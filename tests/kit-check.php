@@ -25,7 +25,9 @@ foreach (['uebersicht.php' => 'Übersicht', 'weitere-plugins.php' => 'Weitere Pl
 $check(!str_contains($boot, 'CatalogTab') && !str_contains($boot, 'InstallReport::'), 'alte Liste + alter Melder nicht mehr angemeldet');
 $check(substr_count($boot, '?->ping(true)') === 3 && str_contains($boot, 'Setup::forShop($this->getPlugin())?->ping();') && str_contains($boot, 'Setup::isBackend()') && str_contains($boot, "['version' => \$newVersion]"), 'Meldung bei Install/Aktivieren/Update + 1x am Tag im Admin');
 $check(str_contains($boot, 'Setup::forShop($this->getPlugin())?->uninstall($deleteData);'), 'Abmelden beim Deinstallieren');
-$check((bool) preg_match('~<Version>2\.1\.1</Version>~', $info), 'Version 2.1.1');
+// Version aus CHANGELOG, nicht mehr fest drin
+preg_match('~^##\s*\[?(\d+\.\d+\.\d+)~m', (string) file_get_contents(__DIR__ . '/../CHANGELOG.md'), $cl);
+$check(isset($cl[1]) && str_contains($info, '<Version>' . $cl[1] . '</Version>'), 'Version passt zum CHANGELOG');
 $left = 0;
 foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root . '/Kit', FilesystemIterator::SKIP_DOTS)) as $f) {
     $left += str_contains((string) file_get_contents((string) $f), '{{KIT_') ? 1 : 0;

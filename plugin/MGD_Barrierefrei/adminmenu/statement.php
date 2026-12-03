@@ -21,7 +21,7 @@ $text = (new StatementBuilder())->build([
 ]);
 ?>
 <section class="mgd-a11y-admin" aria-labelledby="mgd-a11y-statement-title">
-    <style>.mgd-a11y-admin{max-width:900px;padding:24px;font:16px/1.55 system-ui,sans-serif}.mgd-a11y-admin h1{margin-top:0}.mgd-a11y-admin textarea{box-sizing:border-box;width:100%;min-height:520px;padding:16px;border:1px solid #b8c1cc;border-radius:10px;font:14px/1.5 ui-monospace,monospace}.mgd-a11y-admin button{margin-top:12px;padding:10px 16px;border:0;border-radius:7px;color:#fff;background:#b91c1c;cursor:pointer}.mgd-a11y-admin a{text-decoration:none}.mgd-a11y-admin a:hover{opacity:.75}</style>
+    <style>.mgd-a11y-admin{max-width:900px;padding:24px;font:16px/1.55 system-ui,sans-serif}.mgd-a11y-admin h1{margin-top:0}.mgd-a11y-admin textarea{box-sizing:border-box;width:100%;min-height:520px;padding:16px;border:1px solid #bdbdbd;border-radius:10px;font:14px/1.5 ui-monospace,monospace}.mgd-a11y-admin button{margin-top:12px;padding:10px 16px;border:0;border-radius:7px;color:#fff;background:#b91c1c;cursor:pointer}.mgd-a11y-admin a{text-decoration:none}.mgd-a11y-admin a:hover{opacity:.75}</style>
     <h1 id="mgd-a11y-statement-title">Erklärung zur Barrierefreiheit</h1>
     <p>Der Text ist ein Entwurf aus den gespeicherten Einstellungen. Prüfen Sie Inhalt, Kontakt, Geltungsbereich und Rechtslage vor der Veröffentlichung.</p>
     <label for="mgd-a11y-statement">Kopierbarer Entwurf</label>
