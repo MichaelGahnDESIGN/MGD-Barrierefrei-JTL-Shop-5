@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.5.5] - 2026-12-03
+
+- Einheitlicher Seitenkopf und ruhige Farben (Schwarz, Weiss, Rot).
+
 ## [2.5.4] - 2026-12-03
 
 - Design ohne KI-Look, eigene Primärfarbe (Baukasten 1.21.9).
