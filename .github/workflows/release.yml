@@ -3,6 +3,12 @@ name: Release
 on:
   push:
     tags: ['v*.*.*']
+  # vorhandenes Release nachprüfen
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Vorhandener Tag, z. B. v2.5.8'
+        required: true
 
 permissions:
   contents: write
@@ -10,11 +16,35 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag || github.ref }}
       - name: Paket bauen
         run: sh scripts/build-release.sh
       - name: GitHub-Release veröffentlichen
         env:
           GH_TOKEN: ${{ github.token }}
-        run: package=$(find release -maxdepth 1 -type f -name '*.zip' -print -quit); gh release create "$GITHUB_REF_NAME" "$package" "$package.sha256" --title "MGD Barrierefrei $GITHUB_REF_NAME" --generate-notes
+        shell: bash
+        run: |
+          package=$(find release -maxdepth 1 -type f -name '*.zip' -print -quit)
+          name=$(basename "$package")
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            # Release schon da: ZIP bleibt wie es ist, nur Dateien + Inhalte vergleichen
+            old="$RUNNER_TEMP/old"; mkdir -p "$old"
+            gh release download "$TAG" --pattern "$name" --dir "$old"
+            diff -u <(unzip -Z1 "$package" | sort) <(unzip -Z1 "$old/$name" | sort)
+            while IFS= read -r entry; do
+              [[ "$entry" == */ ]] && continue
+              cmp <(unzip -p "$package" "$entry") <(unzip -p "$old/$name" "$entry")
+            done < <(unzip -Z1 "$package")
+            # Prüfsumme nachreichen, nur wenn sie fehlt
+            if ! gh release view "$TAG" --json assets -q '.assets[].name' | grep -qx "$name.sha256"; then
+              (cd "$old" && sha256sum "$name" > "$name.sha256")
+              gh release upload "$TAG" "$old/$name.sha256"
+            fi
+          else
+            gh release create "$TAG" "$package" "$package.sha256" --title "MGD Barrierefrei $TAG" --generate-notes --verify-tag
+          fi
