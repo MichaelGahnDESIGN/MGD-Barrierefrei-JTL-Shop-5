@@ -9,7 +9,7 @@ Kostenlose Bedienhilfe mit lokal speicherbaren Darstellungseinstellungen und ein
 - Einstellungen liegen ausschließlich als `localStorage` im Browser des Besuchers
 - frei konfigurierbare Position, Beschriftung, Akzentfarbe und Zielseite
 - Admin-Menüpunkt **Erklärung erzeugen** erstellt aus den Einstellungen einen kopierbaren Textentwurf
-- Admin-Tab **Übersicht** (ab 1.6.0) mit Info, Updates (nur auf Klick, installiert nie selbst), weiteren Plugins und dem Schalter „Installation melden“
+- Admin-Tab **Übersicht** (ab 1.6.0) mit Info, Updates (nur auf Klick, installiert nie selbst), weiteren Plugins und dem Schalter „Automatische Updates“
 - Admin-Tab **Weitere Plugins** mit weiteren Plugins von Michael Gahn DESIGN (nur im Admin, nichts wird automatisch installiert)
 - sichtbarer, neuer Tab-Link auf [Michael-Gahn.de](https://michael-gahn.de) mit `rel="noopener noreferrer"`
 
@@ -44,7 +44,7 @@ So geht es Schritt für Schritt:
 
 1. Öffne **Plugins → MGD Barrierefrei → Übersicht**.
 2. Klicke auf **Jetzt nach Updates suchen**. Erst dann verbindet sich dein Shop-Server mit theme.michael-gahn.de.
-3. Optional: Setze den Haken **Update-Prüfung einschalten** und speichere. Dann prüft das Plugin höchstens alle 12 Stunden, wenn du die Seite öffnest. Standard ist aus.
+3. Optional: Setze den Haken **Automatische Updates** und speichere. Dann prüft das Plugin höchstens alle 12 Stunden, wenn du die Seite öffnest. Standard ist aus.
 4. Gibt es eine neue Version, setze den Haken zur Bestätigung und klicke **Paket herunterladen und prüfen**.
 5. Das Plugin prüft Prüfsumme und Inhalt des ZIPs. Es **packt nichts aus** und **ändert keine Plugin-Dateien**.
 6. Klicke **Geprüftes Paket als ZIP speichern**, mache eine Datensicherung und lade das ZIP in der **JTL-Pluginverwaltung** hoch. JTL macht das Update.
@@ -57,13 +57,13 @@ Wichtig zu wissen:
 - ⚠️ Der Update-Kanal arbeitet im einfachen Modus: Eine kleine Textdatei auf theme.michael-gahn.de (`plugin-updates/mgd-barrierefrei.json`) nennt Version und SHA-256-Prüfsumme, das ZIP kommt von GitHub, die Prüfsumme wird beim Download nachgerechnet. Das ist eine Prüfsumme, keine Signatur.
 - Technik (ab 1.6.0): gemeinsamer Plugin-Baukasten aus dem Pro-Repo (`php bin/build-plugin-kit.php plugin/MGD_Barrierefrei --platform=jtl5 --namespace='Plugin\MGD_Barrierefrei\Kit' --product=mgd-barrierefrei --plugin-id=MGD_Barrierefrei --name='MGD Barrierefrei' --catalog-slug=plugin-barrierefrei-jtl --repo=MGD-Barrierefrei-JTL-Shop-5`), hier unter `plugin/MGD_Barrierefrei/Kit`. Diesen Ordner nicht von Hand ändern, er wird neu erzeugt. Er enthält auch den Update-Client.
 
-## Anmeldung der Installation (ab 1.5.0)
+## Automatische Updates
 
-Meldet sich höchstens einmal am Tag bei theme.michael-gahn.de (Plugin, Version, Shopsystem, Domain, zufällige ID). Abschaltbar in den Einstellungen.
+Automatische Updates sind ab Werk aus. Nur wenn du sie einschaltest, meldet sich das Plugin höchstens einmal am Tag bei theme.michael-gahn.de (Plugin, Version, Shopsystem, Domain, zufällige ID).
 
-1. Die Meldung ist ab Werk eingeschaltet. Sie läuft auch, wenn die Update-Prüfung aus ist.
+1. Einschalten: auf der Plugin-Seite den Haken **Automatische Updates** setzen und speichern.
 2. Gemeldet wird beim Installieren, Aktivieren und Updaten und danach höchstens einmal am Tag beim Öffnen des Backends. Nie im Shop-Frontend.
-3. Abschalten: **Plugins → MGD Barrierefrei → Übersicht** öffnen (bis 1.5.0: Tab „Updates“), den Haken **Installation bei Michael Gahn DESIGN melden** entfernen und speichern. Dann wird der Eintrag auf der Plattform gelöscht.
+3. Abschalten: **Plugins → MGD Barrierefrei → Übersicht** öffnen (bis 1.5.0: Tab „Updates“), den Haken **Automatische Updates** entfernen und speichern. Dann wird der Eintrag auf der Plattform gelöscht.
 4. Deinstallierst du das Plugin (ab 1.6.0), wird der Eintrag auf der Plattform ebenfalls gelöscht.
 5. Das Plugin funktioniert immer voll, auch ohne Meldung oder wenn die Plattform nicht erreichbar ist.
 - Technik: ab 1.6.0 kommt der Install-Client aus dem Baukasten (`plugin/MGD_Barrierefrei/Kit/Install`). Die bisherige Installations-ID wird beim ersten Start übernommen.

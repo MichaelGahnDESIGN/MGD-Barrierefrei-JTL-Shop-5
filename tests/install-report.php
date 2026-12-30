@@ -51,7 +51,7 @@ $page->handle('POST', ['mgd_update_action' => 'save_install', 'install_report' =
 $check($ic->isEnabled(), 'Haken setzen schaltet wieder an');
 
 $xml = (string) file_get_contents(__DIR__ . '/../plugin/MGD_Barrierefrei/info.xml');
-$check(str_contains($xml, 'Meldet sich höchstens einmal am Tag bei theme.michael-gahn.de (Plugin, Version, Shopsystem, Domain, zufällige ID). Abschaltbar in den Einstellungen.'), 'Kurztext in info.xml');
+$check(str_contains($xml, 'Automatische Updates sind ab Werk aus. Nur wenn du sie einschaltest, meldet sich das Plugin höchstens einmal am Tag bei theme.michael-gahn.de (Plugin, Version, Shopsystem, Domain, zufällige ID).'), 'Kurztext in info.xml');
 
 array_map('unlink', glob($dir . '/*') ?: []);
 @rmdir($dir);

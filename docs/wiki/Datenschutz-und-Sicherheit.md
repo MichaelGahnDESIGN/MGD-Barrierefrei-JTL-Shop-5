@@ -8,11 +8,11 @@ Auch der Menüpunkt **Updates** verbindet sich nur im Admin mit theme.michael-ga
 
 ## Anmeldung der Installation (ab 1.5.0)
 
-Das Plugin meldet sich einmal bei theme.michael-gahn.de an und danach höchstens einmal am Tag.
+Automatische Updates sind ab Werk aus. Schaltest du sie ein, meldet sich das Plugin einmal bei theme.michael-gahn.de an und danach höchstens einmal am Tag.
 
 - **Was wird gesendet?** Nur Plugin-Name, Version, Shopsystem, die Domain deines Shops und eine zufällige Installations-ID. Keine Besucher-, Kunden-, Bestell- oder Zugangsdaten.
-- **Wann?** Beim Installieren, Aktivieren und Updaten. Danach höchstens einmal am Tag, wenn jemand das Backend öffnet. Nie im Shop-Frontend.
+- **Wann?** Nur mit eingeschalteten automatischen Updates: beim Installieren, Aktivieren und Updaten. Danach höchstens einmal am Tag, wenn jemand das Backend öffnet. Nie im Shop-Frontend.
 - **Wozu?** So wissen wir, wie viele Shops das Plugin nutzen, und können Updates bereitstellen.
-- **Abschalten:** Plugins › MGD Barrierefrei › **Updates** › Haken bei „Installation bei Michael Gahn DESIGN melden“ entfernen › Speichern. Dann wird der Eintrag auf der Plattform gelöscht und nichts mehr gesendet.
+- **Abschalten:** Plugins › MGD Barrierefrei › **Updates** › Haken bei „Automatische Updates“ entfernen › Speichern. Dann wird der Eintrag auf der Plattform gelöscht und nichts mehr gesendet.
 - Das Plugin funktioniert immer voll, auch ohne Meldung und wenn die Plattform nicht erreichbar ist.
 - Der Server sieht dabei die IP-Adresse deines Shop-Servers. Trage diese Verbindung bei Bedarf in deine Datenschutzdokumentation ein.
