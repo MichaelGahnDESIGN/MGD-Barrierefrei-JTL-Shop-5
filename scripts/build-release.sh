@@ -8,6 +8,8 @@ mkdir -p release
 output="release/MGD_Barrierefrei-${version}.zip"
 stage=$(mktemp -d)
 cp -R plugin/MGD_Barrierefrei "$stage/MGD_Barrierefrei"
+# Lizenz gehört ins Paket (GPL verlangt das, der Baukasten liest sie dort)
+cp LICENSE "$stage/MGD_Barrierefrei/LICENSE"
 # Rechte 644/755 (Netzlaufwerk liefert 700), keine Punkt-Dateien
 find "$stage" \( -name '.DS_Store' -o -name '.smbdelete*' \) -delete
 find "$stage/MGD_Barrierefrei" -type d -exec chmod 755 {} +
